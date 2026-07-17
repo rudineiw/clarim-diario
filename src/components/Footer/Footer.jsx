@@ -5,7 +5,7 @@ function Footer() {
         <footer className="rodape">
             <div className='rodape__colunas'>
                 <div className="rodape__coluna">
-                    <h4><strong>Clarim Diário</strong></h4>
+                    <h4><strong><a href="./">Clarim Diário</a></strong></h4>
                     <p>Alta Credibilidade, Dirigo J. Jonah Jameson</p>
                 </div>
                 <div className="rodape__coluna">
@@ -22,6 +22,7 @@ function Footer() {
                     <a href="#">Privacidade</a>
                     <a href="#">Quem Somos</a>
                     <a href="#">Contato</a>
+                    <a href="/cadastro">Cadastro</a>
                 </div>
             </div>
         </footer>

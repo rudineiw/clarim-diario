@@ -16,7 +16,7 @@ function Header({ tema, aoAlternarTema }) {
                 </button>
             </div>
 
-            <h1 className="cabecalho_titulo">O Clarim Diário</h1>
+            <h1 className="cabecalho_titulo"><a href="./">O Clarim Diário</a></h1>
             <p className="cabecalho_lema">A verdade doa a quem doer - Inclusive a certos aracnídeos</p>
 
             <nav className="cabecalho__menu">

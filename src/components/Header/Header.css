@@ -23,6 +23,11 @@
     text-transform: uppercase;
 }
 
+.cabecalho_titulo a {
+    color: var(--tinta);
+    text-decoration: none;
+}
+
 .cabecalho_lema {
     text-align: center;
     font-style: italic;

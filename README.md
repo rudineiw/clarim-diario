@@ -9,6 +9,7 @@ O Clarim Diário é uma aplicação web em React que simula um jornal digital co
 - Permite alternar entre os temas claro e escuro.
 - Usa a preferência do sistema do usuário como tema inicial.
 - Mantém a escolha do tema mesmo após recarregar a página.
+- Página de cadastro com integração com a API ViaCEP e Axios para preenchimento automático de endereço.
 
 ## Tecnologias utilizadas
 
@@ -16,6 +17,8 @@ O Clarim Diário é uma aplicação web em React que simula um jornal digital co
 - Vite
 - CSS personalizado
 - React Router DOM
+- Axios
+- API ViaCEP
 
 ## Como executar
 
@@ -33,10 +36,10 @@ O Clarim Diário é uma aplicação web em React que simula um jornal digital co
 
 ## Scripts disponíveis
 
-- `npm run dev` — inicia o projeto em modo de desenvolvimento.
-- `npm run build` — gera a build de produção.
-- `npm run preview` — visualiza a build localmente.
-- `npm run lint` — verifica problemas de lint no projeto.
+- `npm run dev` - inicia o projeto em modo de desenvolvimento.
+- `npm run build` - gera a build de produção.
+- `npm run preview` - visualiza a build localmente.
+- `npm run lint` - verifica problemas de lint no projeto.
 
 ## Status do projeto
 

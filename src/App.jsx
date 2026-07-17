@@ -2,61 +2,65 @@ import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header/Header'
 import Home from './pages/Home/Home'
+import Materia from './pages/Materia/Materia'
+import Cadastro from './pages/Cadastro/Cadastro'
 import './App.css'
 import Footer from './components/Footer/Footer'
 
 function App() {
-  const [tema, setTema] = useState(() => {
+    const [tema, setTema] = useState(() => {
     if (typeof window !== 'undefined') {
-      const temaSalvo = localStorage.getItem('tema')
+        const temaSalvo = localStorage.getItem('tema')
 
-      if (temaSalvo === 'light' || temaSalvo === 'dark') {
-        return temaSalvo
-      }
+        if (temaSalvo === 'light' || temaSalvo === 'dark') {
+            return temaSalvo
+        }
 
-      if (window.matchMedia) {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-      }
+        if (window.matchMedia) {
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
     }
 
     return 'light'
-  })
+    })
   
 
-  function alterarTema () {
-    setTema(t => (t === 'light' ? 'dark' : 'light'))
-  }
+    function alterarTema () {
+        setTema(t => (t === 'light' ? 'dark' : 'light'))
+    }
 
-  useEffect(() => {
+    useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
     const atualizarTemaDoSistema = (event) => {
-      setTema(event.matches ? 'dark' : 'light')
+        setTema(event.matches ? 'dark' : 'light')
     }
 
     mediaQuery.addEventListener('change', atualizarTemaDoSistema)
 
     return () => {
-      mediaQuery.removeEventListener('change', atualizarTemaDoSistema)
+        mediaQuery.removeEventListener('change', atualizarTemaDoSistema)
     }
-  }, [])
+    }, [])
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', tema)
-    localStorage.setItem('tema', tema)
-  }, [tema])
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', tema)
+        localStorage.setItem('tema', tema)
+    }, [tema])
 
-  return (
+    return (
     <>
-      <Header tema={tema} aoAlternarTema={alterarTema} />
-      
-      <Routes>
+        <Header tema={tema} aoAlternarTema={alterarTema} />
+        
+        <Routes>
         <Route path="/" element={<Home />} />
-      </Routes>
-      
-      <Footer />
+        <Route path="/materia/:id" element={<Materia />} />
+        <Route path="/cadastro" element={<Cadastro />} />
+        </Routes>
+        
+        <Footer />
     </>
-  )
+    )
 }
 
 export default App
