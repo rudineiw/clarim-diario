@@ -1,10 +1,4 @@
-.container {
-    max-width: 800px; /* Limita a largura do conteúdo principal */
-    margin: 40px auto; /* Centraliza o container */
-    padding: 20px;
-}
-
-.cadastro-form {
+.formulario {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -12,6 +6,15 @@
     padding: 20px;
     border: 1px solid var(--cinza-legenda);
     border-radius: 8px;
+}
+
+.formulario a {
+    color: var(--urgente);
+    text-decoration: none;
+}
+
+.formulario a:hover {
+    text-decoration: underline;
 }
 
 .form-group {
@@ -25,7 +28,6 @@
 }
 
 .form-group label {
-    margin-bottom: 5px;
     font-weight: bold;
 }
 
@@ -34,6 +36,7 @@
     border: 1px solid var(--cinza-legenda); /* Use sua variável de cor para a borda */
     border-radius: 4px;
     font-size: 16px;
+    margin-bottom: 10px;
 }
 
 .submit-btn {
@@ -50,4 +53,19 @@
 
 .submit-btn:hover {
     background-color: var(--tinta); /* Use sua variável de cor para hover */
+}
+
+/* O aviso de erro/carregamento (aparece e some via estado) */
+.aviso {
+    font-family: var(--fonte-ui);
+    font-size: 13px;
+    color: var(--urgente);
+    margin-top: 14px;
+}
+
+.rodape-form {
+    text-align: center;
+    font-family: var(--fonte-ui);
+    font-size: 14px;
+    margin-top: 16px;
 }

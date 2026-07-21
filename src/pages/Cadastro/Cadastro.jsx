@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import './Cadastro.css';
 import { buscaCep } from '../../services/viacep';
 
 function Cadastro() {
@@ -56,11 +55,12 @@ function Cadastro() {
     };
 
     return (
-        <main className='container cadastro'>
+        <main className='container'>
             <Link to="/" className='materia__voltar'>Voltar a capa</Link>
             <h1>Cadastro</h1>
             <p>Faça seu cadastro:</p>
-            <form className='cadastro-form' onSubmit={handleSubmit}>
+            
+            <form className='formulario' onSubmit={handleSubmit}>
                 <div className='form-group'>
                     <label htmlFor="nome">Nome:</label>
                     <input type="text" id="nome" name="nome" value={formData.nome} onChange={handleChange} required />

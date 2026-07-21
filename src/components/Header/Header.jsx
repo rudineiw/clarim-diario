@@ -1,6 +1,11 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../../contexts/AuthContext'  
 import './Header.css'
 
 function Header({ tema, aoAlternarTema }) {
+
+    const { usuario, logout } = useAuth()
+
     const hoje = new Date().toLocaleDateString('pt-BR', { 
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' 
     });
@@ -10,21 +15,34 @@ function Header({ tema, aoAlternarTema }) {
             <div className="cabecalho__faixa">
                 <span>Edição de Nova York</span>
                 <span>{hoje}</span>
+
+                {usuario ? (
+                <span className='cabecalho__sessao'>
+                    Olá, {usuario.nome} -  
+                    <Link to='/painel'> Painel </Link>
+                    <button className='cabecalho__sair' onClick={logout}> - Sair</button>
+                </span>
+                ) : (
+                <Link to='/login' className='cabecalho__entrar'>Entrar</Link>
+                )}
+
                 <span>U$ 1,50</span>
                 <button className='cabecalho__tema' onClick={aoAlternarTema}>
                     {tema === 'light' ? 'Escuro' : 'Claro'}
                 </button>
             </div>
 
-            <h1 className="cabecalho_titulo"><a href="./">O Clarim Diário</a></h1>
-            <p className="cabecalho_lema">A verdade doa a quem doer - Inclusive a certos aracnídeos</p>
+            <Link to="/" className="cabecalho__logo-link">
+                <h1 className="cabecalho__titulo">O CLARIM DIÁRIO</h1>
+            </Link>
+            <p className="cabecalho__lema">A verdade doa a quem doer - Inclusive a certos aracnídeos</p>
 
             <nav className="cabecalho__menu">
                 <a href="#">Cidade</a>
                 <a href="#">Ameaças Urbanas</a>
                 <a href="#">Opinião do Editor</a>
                 <a href="#">Esporte</a>
-                <a href="#">Classificados</a>
+                <Link to="/cadastro">Assine</Link>
             </nav>
 
         </header>
