@@ -19,11 +19,11 @@ function Header({ tema, aoAlternarTema }) {
                 {usuario ? (
                 <span className='cabecalho__sessao'>
                     Olá, {usuario.nome} -  
-                    <Link to='/painel'> Painel </Link>
+                    <Link to="/painel"> Painel </Link>
                     <button className='cabecalho__sair' onClick={logout}> - Sair</button>
                 </span>
                 ) : (
-                <Link to='/login' className='cabecalho__entrar'>Entrar</Link>
+                    <Link to="/login" className='cabecalho__entrar'>Entrar</Link>
                 )}
 
                 <span>U$ 1,50</span>
@@ -38,7 +38,7 @@ function Header({ tema, aoAlternarTema }) {
             <p className="cabecalho__lema">A verdade doa a quem doer - Inclusive a certos aracnídeos</p>
 
             <nav className="cabecalho__menu">
-                <a href="#">Cidade</a>
+                <Link to="/">Capa</Link>
                 <a href="#">Ameaças Urbanas</a>
                 <a href="#">Opinião do Editor</a>
                 <a href="#">Esporte</a>

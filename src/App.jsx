@@ -5,6 +5,8 @@ import Home from './pages/Home/Home'
 import Materia from './pages/Materia/Materia'
 import Cadastro from './pages/Cadastro/Cadastro'
 import Login from './pages/Login/Login'
+import RotaProtegida from './components/RotaProtegida'
+import Painel from './pages/Painel/Painel'
 import './App.css'
 import Footer from './components/Footer/Footer'
 
@@ -58,6 +60,11 @@ function App() {
             <Route path="/materia/:id" element={<Materia />} />
             <Route path="/cadastro" element={<Cadastro />} />
             <Route path="/login" element={<Login />} /> 
+            <Route path="/painel" element={
+                <RotaProtegida>
+                    <Painel />
+                </RotaProtegida>
+            } />
         </Routes>
         
         <Footer />

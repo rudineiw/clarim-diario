@@ -35,10 +35,11 @@ function Login() {
                     <label htmlFor="senha">Senha</label>
                     <input type="password" id='senha' value={senha} onChange={(e) => setSenha(e.target.value)} required />
                     
+                    {aviso && <p className='aviso'>{aviso}</p>}
+
                     <button type='submit' className='submit-btn'>Entrar</button>
                 </div>
                 <div className='form-group'>
-                    {aviso && <p className='aviso'>{aviso}</p>}
                     <p className='rodape-form'>
                     Ainda não é assinante? <Link to='/cadastro'>Assine o Clarim</Link>
                     </p>
