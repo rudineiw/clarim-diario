@@ -7,9 +7,9 @@ function Materia() {
 
     const { id } = useParams()
 
-    const [ noticia, setNoticia ] = useState([])
-    const [ carregando, setCarregando ] = useState([])
-    const [ erro, setErro ] = useState('')
+    const [noticia, setNoticia] = useState(null)
+    const [carregando, setCarregando] = useState(true)
+    const [erro, setErro] = useState('')
 
     useEffect(() => {
         async function carregar() {
