@@ -57,7 +57,7 @@ function Cadastro() {
     return (
         <main className='container'>
             <Link to="/" className='materia__voltar'>Voltar a capa</Link>
-            <h1>Cadastro</h1>
+            <h1>Assine o Clarim</h1>
             <p>Faça seu cadastro:</p>
             
             <form className='formulario' onSubmit={handleSubmit}>
